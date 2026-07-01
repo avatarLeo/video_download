@@ -1,0 +1,62 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@ --with python-virtualenv
+
+override_dh_install:
+	dh_install
+	install -D -m 644 debian/yt-downloader.desktop \
+		$(CURDIR)/debian/yt-downloader/usr/share/applications/yt-downloader.desktop
+	install -D -m 644 core/img/icon.png \
+		$(CURDIR)/debian/yt-downloader/usr/share/icons/hicolor/48x48/apps/yt-downloader.png
+	install -D -m 644 core/img/icon.png \
+		$(CURDIR)/debian/yt-downloader/usr/share/pixmaps/yt-downloader.png
+
+override_dh_virtualenv:
+	dh_virtualenv
+	install -D -m 755 \
+		$(CURDIR)/debian/yt-downloader/opt/venvs/yt-downloader/bin/yt-downloader \
+		$(CURDIR)/debian/yt-downloader/usr/bin/yt-downloader
+
+override_dh_shlibdeps:
+	VENV=debian/yt-downloader/opt/venvs/yt-downloader
+	PKG=$$VENV/lib/python*/site-packages/PyQt6
+	# Remove unused PyQt6 modules (only Widgets/Core/Gui/Network needed)
+	for mod in \
+		Bluetooth Concurrent DBus Designer Help \
+		Multimedia MultimediaWidgets Nfc OpenGL OpenGLWidgets \
+		Pdf PdfWidgets Positioning PrintSupport \
+		Qml Quick Quick3D QuickWidgets RemoteObjects \
+		Sensors SerialPort SpatialAudio Sql StateMachine \
+		Svg SvgWidgets Test TextToSpeech \
+		WebChannel WebSockets Xml; do \
+		rm -f $$PKG/Qt$${mod}.abi3.so; \
+	done
+	# Remove unused Qt .so libraries
+	rm -rf $$PKG/Qt6/lib/libQt6{Bluetooth,Concurrent,DBus,Designer}*
+	rm -rf $$PKG/Qt6/lib/libQt6{Help,Multimedia,Nfc}*
+	rm -rf $$PKG/Qt6/lib/libQt6{Pdf,Positioning,PrintSupport}*
+	rm -rf $$PKG/Qt6/lib/libQt6{Qml,Quick,RemoteObjects,Sensors}*
+	rm -rf $$PKG/Qt6/lib/libQt6{SerialPort,SpatialAudio,Sql,StateMachine}*
+	rm -rf $$PKG/Qt6/lib/libQt6{Svg,Test,TextToSpeech,WebChannel}*
+	rm -rf $$PKG/Qt6/lib/libQt6{WebSockets,Xml}*
+	rm -rf $$PKG/Qt6/lib/libQt6Labs*
+	rm -rf $$PKG/Qt6/lib/libQt6ShaderTools*
+	rm -rf $$PKG/Qt6/lib/libQt6Wayland*
+	rm -rf $$PKG/Qt6/lib/libQt6WlShell*
+	rm -rf $$PKG/Qt6/lib/libQt6EglFS*
+	rm -rf $$PKG/Qt6/lib/libQt6FFmpegStub*
+	rm -rf $$PKG/Qt6/lib/libQt63D*
+	rm -rf $$PKG/Qt6/lib/libav* $$PKG/Qt6/lib/libsw*
+	rm -rf $$PKG/Qt6/lib/libicu*
+	# Remove unused plugins
+	rm -rf $$PKG/Qt6/plugins/{assetimporters,egldeviceintegrations,help}
+	rm -rf $$PKG/Qt6/plugins/{qmllint,qmlls,renderers,scxmldatamodel}
+	rm -rf $$PKG/Qt6/plugins/{sensors,sqldrivers,texttospeech,tls}
+	rm -rf $$PKG/Qt6/plugins/{wayland-*,xcbglintegrations,webview}
+	rm -rf $$PKG/Qt6/plugins/{multimedia,position,printsupport,renderplugins}
+	rm -rf $$PKG/Qt6/plugins/{geometryloaders,sceneparsers}
+	rm -f $$PKG/Qt6/plugins/platformthemes/libqgtk3.so
+	# Remove QML tree (not used)
+	rm -rf $$PKG/Qt6/qml
+	true

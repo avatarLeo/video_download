@@ -1,0 +1,165 @@
+QWidget#centralWidget {
+    background-color: #1e1e2e;
+}
+
+QLineEdit {
+    background-color: #313244;
+    color: #cdd6f4;
+    border: 2px solid #45475a;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+}
+QLineEdit:focus {
+    border-color: #89b4fa;
+}
+QLineEdit:disabled {
+    background-color: #181825;
+    color: #585b70;
+}
+
+QPushButton {
+    background-color: #89b4fa;
+    color: #1e1e2e;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: bold;
+    font-size: 13px;
+}
+QPushButton:hover {
+    background-color: #b4d0fb;
+}
+QPushButton:pressed {
+    background-color: #74c7ec;
+}
+QPushButton:disabled {
+    background-color: #45475a;
+    color: #585b70;
+}
+
+QPushButton#search_btn {
+    background-color: #a6e3a1;
+}
+QPushButton#search_btn:hover {
+    background-color: #c6f0c2;
+}
+QPushButton#search_btn:pressed {
+    background-color: #94e2d5;
+}
+
+QPushButton#download_btn {
+    background-color: #f5c2e7;
+}
+QPushButton#download_btn:hover {
+    background-color: #f8d6ed;
+}
+QPushButton#download_btn:pressed {
+    background-color: #eba0ac;
+}
+
+QPushButton#cancel_btn {
+    background-color: #f38ba8;
+}
+QPushButton#cancel_btn:hover {
+    background-color: #f6a9bf;
+}
+QPushButton#cancel_btn:pressed {
+    background-color: #eba0ac;
+}
+
+QPushButton#dest_btn {
+    background-color: #585b70;
+    color: #cdd6f4;
+    padding: 4px 8px;
+}
+QPushButton#dest_btn:hover {
+    background-color: #6c7086;
+}
+
+QComboBox {
+    background-color: #313244;
+    color: #cdd6f4;
+    border: 2px solid #45475a;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+}
+QComboBox:focus {
+    border-color: #89b4fa;
+}
+QComboBox:disabled {
+    background-color: #181825;
+    color: #585b70;
+}
+QComboBox::drop-down {
+    border: none;
+    padding-right: 8px;
+}
+QComboBox QListView {
+    background-color: #313244;
+    color: #cdd6f4;
+    border: 1px solid #45475a;
+    selection-background-color: #585b70;
+    selection-color: #cdd6f4;
+    outline: none;
+}
+
+QProgressBar {
+    background-color: #313244;
+    border: none;
+    border-radius: 8px;
+    text-align: center;
+    height: 20px;
+    font-size: 12px;
+    color: #1e1e2e;
+}
+QProgressBar::chunk {
+    background-color: #a6e3a1;
+    border-radius: 8px;
+}
+
+QLabel {
+    color: #cdd6f4;
+}
+
+QLabel#title_label,
+QLabel#author_label,
+QLabel#duration_label {
+    padding: 2px 0;
+}
+
+QLabel#ffmpeg_label {
+    font-size: 12px;
+}
+
+QLabel#status_label {
+    font-size: 12px;
+    color: #a6adc8;
+}
+
+QRadioButton {
+    color: #cdd6f4;
+    spacing: 8px;
+}
+QRadioButton::indicator {
+    width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    border: 2px solid #45475a;
+    background-color: #313244;
+}
+QRadioButton::indicator:checked {
+    background-color: #89b4fa;
+    border-color: #89b4fa;
+}
+QRadioButton:disabled {
+    color: #585b70;
+}
+
+QFrame#separator {
+    color: #45475a;
+    min-height: 1px;
+    max-height: 1px;
+    border: none;
+}

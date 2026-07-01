@@ -1,0 +1,12 @@
+Package: yt-downloader
+Version: 1.0.0-1
+Architecture: amd64
+Maintainer: Leandro Almeida <leandroalmeida055@gmail.com>
+Installed-Size: 456352
+Depends: ffmpeg
+Section: video
+Priority: optional
+Description: YouTube video/audio downloader with PyQt6 GUI
+ Search, browse and download YouTube videos and audio.
+ Supports progressive streams, adaptive streams (up to 4K)
+ and MP3 conversion via ffmpeg.

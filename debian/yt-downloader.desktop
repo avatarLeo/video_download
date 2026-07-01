@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=YouTube Downloader
+Comment=Download YouTube videos and audio
+Exec=yt-downloader
+Icon=yt-downloader
+Categories=AudioVideo;Network;
+Type=Application
+Terminal=false
