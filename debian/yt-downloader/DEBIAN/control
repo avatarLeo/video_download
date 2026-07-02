@@ -2,7 +2,7 @@ Package: yt-downloader
 Version: 1.0.0-1
 Architecture: amd64
 Maintainer: Leandro Almeida <leandroalmeida055@gmail.com>
-Installed-Size: 456352
+Installed-Size: 456358
 Depends: ffmpeg
 Section: video
 Priority: optional

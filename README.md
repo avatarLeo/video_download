@@ -17,7 +17,7 @@ Desktop application for downloading YouTube videos and audio, built with Python 
 
 ### Debian/Ubuntu (.deb)
 
-Download the latest `.deb` from the [releases page](https://github.com/leandroalmeida/yt-downloader/releases/latest) and install:
+Download the latest `.deb` from the [releases page](https://github.com/avatarLeo/video_download/releases/download/v1.0.0/yt-downloader_1.0.0-1_amd64.deb) and install:
 
 ```bash
 sudo dpkg -i yt-downloader_*.deb
